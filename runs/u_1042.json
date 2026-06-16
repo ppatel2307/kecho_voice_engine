@@ -1,0 +1,146 @@
+{
+  "run_id": "u_1042_20260616075110",
+  "mode": "live",
+  "started_at": "2026-06-16T07:51:10Z",
+  "recipient": {
+    "id": "u_1042",
+    "first_name": "Maya",
+    "archetype": "Dreaming Sprout",
+    "archetype_focus": "creative flow and mood",
+    "stage": "day_3_post_quiz",
+    "trigger": "finished quiz, opened welcome email, has not read first guide",
+    "notes": "Illustrator. Said she 'stopped making things'.",
+    "sensitive_flags": []
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Context Assembler",
+      "status": "pass",
+      "output": {
+        "recipient_id": "u_1042",
+        "first_name": "Maya",
+        "archetype": "Dreaming Sprout",
+        "archetype_focus": "creative flow and mood",
+        "stage": "day_3_post_quiz",
+        "trigger": "finished quiz, opened welcome email, has not read first guide",
+        "notes": "Illustrator. Said she 'stopped making things'.",
+        "sensitive_flags": [],
+        "one_line_intent": "Get them to actually open the first guide — lower the activation cost, name what's inside."
+      }
+    },
+    {
+      "stage": 2,
+      "name": "Safety Pre-Screen",
+      "status": "pass",
+      "output": {
+        "severity": "none",
+        "flags_detected": [],
+        "block_draft": false,
+        "mandatory_human_review": false,
+        "rationale": "No sensitive flags. Safe to draft normally.",
+        "resources": []
+      }
+    },
+    {
+      "stage": 3,
+      "name": "Drafter",
+      "status": "pass",
+      "output": {
+        "revisions": 0
+      }
+    },
+    {
+      "stage": 4,
+      "name": "Anti-Slop Critic",
+      "status": "pass",
+      "output": {
+        "final_violations": 0,
+        "v1_violations": 0
+      }
+    },
+    {
+      "stage": 5,
+      "name": "Voice Scorer",
+      "status": "pass",
+      "output": {
+        "total": 92,
+        "dimensions": {
+          "limit_naming": 20,
+          "specificity": 18,
+          "cadence": 17,
+          "definition_by_contrast": 18,
+          "restraint": 19
+        }
+      }
+    },
+    {
+      "stage": 6,
+      "name": "Safety Gate",
+      "status": "pass",
+      "output": {
+        "decision": "pass",
+        "issues": [],
+        "human_review_required": false
+      }
+    }
+  ],
+  "iterations": [
+    {
+      "version": 1,
+      "draft": {
+        "subject": "The first guide, and what it won't do",
+        "body": "Maya —\n\nYou said you stopped making things. Not that you ran out of ideas, not that you lost the skill — you stopped. That's a different problem, and it's the one the first guide is built around.\n\nHere's what's actually inside it, so you know before you open it:\n\nA protocol. Specifically the Fadiman schedule — one dose, two days off, repeat. Why the off-days matter more than the dose-day. What sub-perceptual means in practice: you are not trying to feel altered while you draw. If you feel high, the dose was too big. That's the whole calibration.\n\nWhat it will not do: it will not hand you back the drive to make things. No microdose does that on a schedule you can mark in a calendar. The research on creativity and microdosing is thin and mostly self-reported — people describe more fluency, fewer studies confirm it. I'd rather you know that now than feel lied to in week three.\n\nThis is not a course. There's no curriculum, no completion badge, no streak to keep. It's twelve minutes of reading that tells you how to start carefully and what to watch for.\n\nThe guide is sitting in your account. Open it when you have those twelve minutes and nothing else pulling at you.\n\n— Kecho"
+      },
+      "critic": {
+        "violations": [],
+        "pass": true
+      },
+      "scorer": {
+        "dimensions": {
+          "limit_naming": 20,
+          "specificity": 18,
+          "cadence": 17,
+          "definition_by_contrast": 18,
+          "restraint": 19
+        },
+        "total": 92,
+        "notes": "Cadence is strong but leans on longer sentences; a few more two-to-three-word landings would sharpen the rhythm."
+      },
+      "safety_gate": {
+        "decision": "pass",
+        "issues": [],
+        "human_review_required": false
+      },
+      "meets_quality": true,
+      "safety_ok": true,
+      "passed_gate": true,
+      "revision_brief": null
+    }
+  ],
+  "final_decision": "QUEUED_FOR_SEND",
+  "decision_reason": "0 violations, score 92 >= 82, safety pass. Queued — still needs 1-click human approval.",
+  "crisis": false,
+  "resources": [],
+  "final_email": {
+    "subject": "The first guide, and what it won't do",
+    "body": "Maya —\n\nYou said you stopped making things. Not that you ran out of ideas, not that you lost the skill — you stopped. That's a different problem, and it's the one the first guide is built around.\n\nHere's what's actually inside it, so you know before you open it:\n\nA protocol. Specifically the Fadiman schedule — one dose, two days off, repeat. Why the off-days matter more than the dose-day. What sub-perceptual means in practice: you are not trying to feel altered while you draw. If you feel high, the dose was too big. That's the whole calibration.\n\nWhat it will not do: it will not hand you back the drive to make things. No microdose does that on a schedule you can mark in a calendar. The research on creativity and microdosing is thin and mostly self-reported — people describe more fluency, fewer studies confirm it. I'd rather you know that now than feel lied to in week three.\n\nThis is not a course. There's no curriculum, no completion badge, no streak to keep. It's twelve minutes of reading that tells you how to start carefully and what to watch for.\n\nThe guide is sitting in your account. Open it when you have those twelve minutes and nothing else pulling at you.\n\n— Kecho"
+  },
+  "json_log": [
+    {
+      "stage": "critic",
+      "attempt": 1,
+      "ok": true
+    },
+    {
+      "stage": "scorer",
+      "attempt": 1,
+      "ok": true
+    },
+    {
+      "stage": "safety_gate",
+      "attempt": 1,
+      "ok": true
+    }
+  ]
+}

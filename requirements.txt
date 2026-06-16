@@ -1,0 +1,5 @@
+# Required. Every draft / critique / score is a live Claude call.
+#   pip install -r requirements.txt
+#   export ANTHROPIC_API_KEY=sk-ant-...
+# (Only `python voice_engine.py --selftest` runs without the package or a key.)
+anthropic>=0.40.0

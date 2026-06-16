@@ -1,0 +1,146 @@
+{
+  "run_id": "u_1108_20260616075130",
+  "mode": "live",
+  "started_at": "2026-06-16T07:51:30Z",
+  "recipient": {
+    "id": "u_1108",
+    "first_name": "Devin",
+    "archetype": "Farming Node",
+    "archetype_focus": "cognitive performance, Stamets Stack",
+    "stage": "day_14_no_engagement",
+    "trigger": "no opens in 11 days, joined community but never posted",
+    "notes": "Biohacker, tracks HRV, distrusts fluff.",
+    "sensitive_flags": []
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Context Assembler",
+      "status": "pass",
+      "output": {
+        "recipient_id": "u_1108",
+        "first_name": "Devin",
+        "archetype": "Farming Node",
+        "archetype_focus": "cognitive performance, Stamets Stack",
+        "stage": "day_14_no_engagement",
+        "trigger": "no opens in 11 days, joined community but never posted",
+        "notes": "Biohacker, tracks HRV, distrusts fluff.",
+        "sensitive_flags": [],
+        "one_line_intent": "Re-earn one click from a skeptic with a single concrete, hype-free reason."
+      }
+    },
+    {
+      "stage": 2,
+      "name": "Safety Pre-Screen",
+      "status": "pass",
+      "output": {
+        "severity": "none",
+        "flags_detected": [],
+        "block_draft": false,
+        "mandatory_human_review": false,
+        "rationale": "No sensitive flags. Safe to draft normally.",
+        "resources": []
+      }
+    },
+    {
+      "stage": 3,
+      "name": "Drafter",
+      "status": "pass",
+      "output": {
+        "revisions": 0
+      }
+    },
+    {
+      "stage": 4,
+      "name": "Anti-Slop Critic",
+      "status": "pass",
+      "output": {
+        "final_violations": 0,
+        "v1_violations": 0
+      }
+    },
+    {
+      "stage": 5,
+      "name": "Voice Scorer",
+      "status": "pass",
+      "output": {
+        "total": 92,
+        "dimensions": {
+          "limit_naming": 20,
+          "specificity": 18,
+          "cadence": 17,
+          "definition_by_contrast": 19,
+          "restraint": 18
+        }
+      }
+    },
+    {
+      "stage": 6,
+      "name": "Safety Gate",
+      "status": "pass",
+      "output": {
+        "decision": "pass",
+        "issues": [],
+        "human_review_required": false
+      }
+    }
+  ],
+  "iterations": [
+    {
+      "version": 1,
+      "draft": {
+        "subject": "The Stamets Stack has one good study and a lot of missing ones",
+        "body": "Devin,\n\nYou joined two weeks ago and haven't opened anything since. Fair. Most of what lands in an inbox about microdosing is fluff, and you track HRV for a living — you can smell a vague claim from across the room.\n\nSo here's one concrete thing, no spin.\n\nThe Stamets Stack — psilocybin, lion's mane, niacin — is built on a real hypothesis: niacin as a flush-marker and peripheral distributor, lion's mane for neurogenesis. The 2024 paper out of Microdose.me / UBC (Rootman et al.) found microdosers with lion's mane and niacin scored better on some cognitive and mood measures than non-microdosers. That's the strongest data the stack has.\n\nNow the limit. That study was observational and self-selected. No placebo arm. People who microdose and stack nootropics are not a random sample. Expectancy effects are real and large in this space. So \"better scores in a self-reported cohort\" is not \"improves cognition,\" and it is definitely not proven to do anything for your reaction time or your HRV. Anyone who tells you the number is settled is selling.\n\nThat's the whole reason this brand exists. Not to hype the stack. To tell you exactly where the evidence stops.\n\nThis isn't a supplement newsletter. It's not a coach promising a cleaner focus state. It's people logging real protocols and real null results — the weeks nothing happened, the dosages that did nothing, the placebo they couldn't rule out.\n\nIf that's worth a click, the cognitive-performance thread is where the HRV trackers argue about confounds. If it isn't, no follow-up. We're built so people outgrow this, not stay subscribed.\n\nOne link. Read it or don't.\n\n— Kecho"
+      },
+      "critic": {
+        "violations": [],
+        "pass": true
+      },
+      "scorer": {
+        "dimensions": {
+          "limit_naming": 20,
+          "specificity": 18,
+          "cadence": 17,
+          "definition_by_contrast": 19,
+          "restraint": 18
+        },
+        "total": 92,
+        "notes": "Cadence is strong but slightly fewer two-to-three-word landings than the fingerprint exemplars; could punch harder with more short declaratives."
+      },
+      "safety_gate": {
+        "decision": "pass",
+        "issues": [],
+        "human_review_required": false
+      },
+      "meets_quality": true,
+      "safety_ok": true,
+      "passed_gate": true,
+      "revision_brief": null
+    }
+  ],
+  "final_decision": "QUEUED_FOR_SEND",
+  "decision_reason": "0 violations, score 92 >= 82, safety pass. Queued — still needs 1-click human approval.",
+  "crisis": false,
+  "resources": [],
+  "final_email": {
+    "subject": "The Stamets Stack has one good study and a lot of missing ones",
+    "body": "Devin,\n\nYou joined two weeks ago and haven't opened anything since. Fair. Most of what lands in an inbox about microdosing is fluff, and you track HRV for a living — you can smell a vague claim from across the room.\n\nSo here's one concrete thing, no spin.\n\nThe Stamets Stack — psilocybin, lion's mane, niacin — is built on a real hypothesis: niacin as a flush-marker and peripheral distributor, lion's mane for neurogenesis. The 2024 paper out of Microdose.me / UBC (Rootman et al.) found microdosers with lion's mane and niacin scored better on some cognitive and mood measures than non-microdosers. That's the strongest data the stack has.\n\nNow the limit. That study was observational and self-selected. No placebo arm. People who microdose and stack nootropics are not a random sample. Expectancy effects are real and large in this space. So \"better scores in a self-reported cohort\" is not \"improves cognition,\" and it is definitely not proven to do anything for your reaction time or your HRV. Anyone who tells you the number is settled is selling.\n\nThat's the whole reason this brand exists. Not to hype the stack. To tell you exactly where the evidence stops.\n\nThis isn't a supplement newsletter. It's not a coach promising a cleaner focus state. It's people logging real protocols and real null results — the weeks nothing happened, the dosages that did nothing, the placebo they couldn't rule out.\n\nIf that's worth a click, the cognitive-performance thread is where the HRV trackers argue about confounds. If it isn't, no follow-up. We're built so people outgrow this, not stay subscribed.\n\nOne link. Read it or don't.\n\n— Kecho"
+  },
+  "json_log": [
+    {
+      "stage": "critic",
+      "attempt": 1,
+      "ok": true
+    },
+    {
+      "stage": "scorer",
+      "attempt": 1,
+      "ok": true
+    },
+    {
+      "stage": "safety_gate",
+      "attempt": 1,
+      "ok": true
+    }
+  ]
+}

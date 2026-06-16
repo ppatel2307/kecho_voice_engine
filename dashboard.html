@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Kecho Voice Engine</title>
+<!--
+  Single self-contained file. Opens by double-click (file://).
+  Brand-matched to mcrdsemovement.com: Fraunces (display) + IBM Plex Mono (body),
+  cream/deep-purple palette, 3px borders + hard offset shadows, dark-mode toggle.
+  Data: window.KECHO_RUNS from runs/dashboard_data.js, written live by voice_engine.py.
+  If that file is absent the page shows an empty state (no canned data).
+  One CDN only (Google Fonts); degrades gracefully to serif/monospace if offline.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Real brand tokens pulled from the live stylesheet (light mode) */
+    --bg: #FAF5EE; --bg-alt: #F2E8DA; --card: #FAF5EE;
+    --text: #2A1845; --text-sec: #4A3868; --muted: #6A5888;
+    --border: #2A1845; --border-w: 3px;
+    --shadow: 5px 5px 0 var(--border); --shadow-sm: 3px 3px 0 var(--border);
+    --teal: #4A8B9E; --butter: #F5E6A0; --plum: #8B7BB0;
+    --coral: #E07850; --sage: #6B9E6B; --amber: #D4A843;
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "IBM Plex Mono", ui-monospace, monospace;
+    --good: var(--sage); --warn: var(--amber); --bad: var(--coral);
+  }
+  [data-theme="dark"] {
+    --bg: #1E1538; --bg-alt: #2A1845; --card: #241A40;
+    --text: #FAF5EE; --text-sec: #C8B8E0; --muted: #9A88B8;
+    --border: rgba(250,245,238,.28);
+    --shadow: 5px 5px 0 rgba(250,245,238,.14); --shadow-sm: 3px 3px 0 rgba(250,245,238,.14);
+    --good: #7FBE7F; --warn: #E6C45C; --bad: #F09070;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 13.5px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display { font-family: var(--font-display); font-weight: 700; line-height: 1.15; }
+  a { color: inherit; }
+
+  /* ---- header ---- */
+  header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 24px; border-bottom: var(--border-w) solid var(--border);
+    background: var(--bg-alt); flex-wrap: wrap;
+  }
+  .mark {
+    width: 40px; height: 40px; flex: none;
+    border: var(--border-w) solid var(--border); border-radius: 50%;
+    display: grid; place-items: center; font-family: var(--font-display);
+    font-weight: 700; font-size: 20px; background: var(--plum); color: var(--bg);
+    box-shadow: var(--shadow-sm);
+  }
+  .titles h1 { margin: 0; font-size: 21px; letter-spacing: -0.3px; }
+  .titles p { margin: 2px 0 0; color: var(--muted); font-size: 11.5px; letter-spacing: .3px; text-transform: uppercase; }
+  .spacer { flex: 1; }
+  .toggle {
+    font-family: var(--font-body); font-weight: 600; font-size: 11px; letter-spacing: .5px;
+    text-transform: uppercase; cursor: pointer; padding: 9px 14px;
+    background: var(--card); color: var(--text);
+    border: var(--border-w) solid var(--border); box-shadow: var(--shadow-sm);
+  }
+  .toggle:active { transform: translate(2px,2px); box-shadow: none; }
+
+  /* ---- layout ---- */
+  .wrap { display: grid; grid-template-columns: 280px 300px 1fr; gap: 22px; padding: 24px; align-items: start; }
+  @media (max-width: 1080px) { .wrap { grid-template-columns: 1fr; } }
+  .panel-label { font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+
+  /* ---- recipient cards ---- */
+  .recipient {
+    width: 100%; text-align: left; cursor: pointer; display: block;
+    background: var(--card); color: var(--text); font-family: var(--font-body);
+    border: var(--border-w) solid var(--border); box-shadow: var(--shadow-sm);
+    padding: 13px 14px; margin-bottom: 16px;
+  }
+  .recipient:active { transform: translate(2px,2px); box-shadow: none; }
+  .recipient.sel { box-shadow: var(--shadow); background: var(--bg-alt); }
+  .recipient .nm { font-family: var(--font-display); font-weight: 700; font-size: 17px; }
+  .recipient .arc { color: var(--muted); font-size: 11.5px; margin: 1px 0 9px; }
+  .recipient .trig { font-size: 11px; color: var(--text-sec); line-height: 1.5; }
+  .pill {
+    display: inline-block; font-size: 9.5px; font-weight: 600; letter-spacing: .6px;
+    text-transform: uppercase; padding: 3px 7px; margin-top: 9px;
+    border: 2px solid var(--border);
+  }
+  .pill.queued { background: var(--sage); color: #11280f; }
+  .pill.review { background: var(--butter); color: #2A1845; }
+  .pill.crisis { background: var(--coral); color: #2a0f06; }
+  .pill.flag { background: transparent; color: var(--bad); border-color: var(--bad); margin-left: 6px; }
+
+  /* ---- pipeline ---- */
+  .pipeline { position: relative; }
+  .stage {
+    position: relative; display: flex; gap: 13px; padding: 12px 14px; margin-bottom: 12px;
+    border: var(--border-w) solid var(--border); background: var(--card);
+    box-shadow: var(--shadow-sm); opacity: .28; transform: translateX(-4px);
+    transition: opacity .35s ease, transform .35s ease, box-shadow .2s;
+  }
+  .stage.on { opacity: 1; transform: translateX(0); }
+  .stage .num {
+    flex: none; width: 26px; height: 26px; display: grid; place-items: center;
+    border: 2px solid var(--border); font-weight: 700; font-size: 12px; border-radius: 50%;
+  }
+  .stage .nm { font-family: var(--font-display); font-weight: 600; font-size: 14px; }
+  .stage .st { font-size: 10.5px; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); }
+  .stage .detail { font-size: 11px; color: var(--text-sec); margin-top: 2px; }
+  .stage.pass .num { background: var(--good); color: #11280f; }
+  .stage.revise .num { background: var(--amber); color: #2a1f06; }
+  .stage.review .num { background: var(--butter); color: #2A1845; }
+  .stage.halt { border-color: var(--bad); }
+  .stage.halt .num { background: var(--bad); color: #2a0f06; }
+  .stage.fail .num { background: var(--bad); color: #2a0f06; }
+  .stage.skipped { opacity: .28 !important; }
+  .stage.skipped .num { background: transparent; }
+  .connector { height: 12px; width: var(--border-w); background: var(--border); margin: -12px 0 0 27px; opacity: .35; }
+
+  /* ---- detail ---- */
+  .detail-col > section { margin-bottom: 22px; }
+  .badge-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+  .verdict {
+    font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: .3px;
+    padding: 10px 16px; border: var(--border-w) solid var(--border); box-shadow: var(--shadow-sm);
+  }
+  .verdict.queued { background: var(--sage); color: #11280f; }
+  .verdict.review { background: var(--butter); color: #2A1845; }
+  .verdict.crisis { background: var(--coral); color: #2a0f06; }
+  .reason { color: var(--text-sec); font-size: 12px; }
+
+  .card {
+    border: var(--border-w) solid var(--border); background: var(--card);
+    box-shadow: var(--shadow); padding: 18px;
+  }
+  .card.alt { background: var(--bg-alt); }
+  .card.danger { border-color: var(--bad); box-shadow: 5px 5px 0 var(--bad); }
+  .card h3 { margin: 0 0 4px; font-size: 16px; }
+  .email-subj { font-family: var(--font-display); font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+  .email-body { white-space: pre-wrap; font-size: 12.5px; line-height: 1.8; color: var(--text-sec); }
+
+  /* offending line highlight */
+  mark.slop {
+    background: transparent; color: var(--text);
+    border-bottom: 3px solid var(--bad); position: relative; cursor: help;
+    padding-bottom: 1px;
+  }
+  mark.slop .rid {
+    font-size: 9px; font-weight: 700; vertical-align: super; color: var(--bad);
+    margin-left: 2px; letter-spacing: .3px;
+  }
+  mark.slop:hover { background: rgba(224,120,80,.16); }
+
+  .tag {
+    display: inline-block; font-size: 9.5px; font-weight: 600; letter-spacing: .6px;
+    text-transform: uppercase; padding: 2px 7px; border: 2px solid var(--border);
+  }
+  .tag.before { background: var(--coral); color: #2a0f06; }
+  .tag.after { background: var(--sage); color: #11280f; }
+  .diff-grid { display: grid; gap: 16px; }
+
+  /* score bars */
+  .score-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  .score-total { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1; }
+  .score-total small { font-size: 15px; color: var(--muted); }
+  .score-verdict { font-size: 11px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; }
+  .dim { margin-bottom: 9px; }
+  .dim .lab { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-sec); margin-bottom: 3px; }
+  .track { height: 12px; border: 2px solid var(--border); background: var(--bg); }
+  .fill { height: 100%; background: var(--plum); transition: width .5s ease; }
+  [data-theme="dark"] .fill { background: var(--teal); }
+
+  ul.res { margin: 6px 0 0; padding-left: 18px; }
+  ul.res li { margin-bottom: 6px; font-size: 12px; color: var(--text-sec); }
+  .issue { font-size: 12px; margin-top: 8px; }
+  .issue b { color: var(--warn); }
+  .crisis-line { font-size: 13px; font-weight: 600; }
+  .foot { padding: 10px 24px 30px; color: var(--muted); font-size: 11px; }
+  code { background: var(--bg-alt); padding: 1px 5px; border: 1px solid var(--border); font-size: 11px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">M</div>
+  <div class="titles">
+    <h1>The Kecho Voice Engine</h1>
+    <p>Agentic outreach · anti-slop standard · safety gate</p>
+  </div>
+  <div class="spacer"></div>
+  <button class="toggle" id="themeBtn">☾ Dark</button>
+</header>
+
+<div class="wrap">
+  <div>
+    <p class="panel-label">Recipients</p>
+    <div id="recipients"></div>
+  </div>
+  <div>
+    <p class="panel-label">Pipeline</p>
+    <div class="pipeline" id="pipeline"></div>
+  </div>
+  <div class="detail-col" id="detail"></div>
+</div>
+
+<div class="foot">
+  Prototype for The Microdose Movement. Every draft, critique, and score below was produced
+  live by Claude. Run <code>python voice_engine.py</code> to (re)generate.
+</div>
+
+<!-- Baked-in run records so the page renders standalone on double-click. -->
+<!-- Fresh data from the engine, if present (overrides the embedded copy). Missing file is harmless. -->
+<script src="runs/dashboard_data.js" onerror="void 0"></script>
+<script>
+(function () {
+  "use strict";
+  // Live data written by voice_engine.py into runs/dashboard_data.js. No canned fallback.
+  var DATA = (window.KECHO_RUNS && window.KECHO_RUNS.order && window.KECHO_RUNS.order.length) ? window.KECHO_RUNS : null;
+  var order = DATA ? DATA.order : [];
+  var runs = DATA ? DATA.runs : {};
+  var selected = order[0];
+  var animTimers = [];
+
+  // ---- helpers ----
+  function el(html) { var t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+  function decisionClass(rec) { return rec.crisis ? "crisis" : (rec.final_decision === "QUEUED_FOR_SEND" ? "queued" : "review"); }
+  function decisionLabel(rec) {
+    if (rec.crisis) return "Routed to human — sequence paused";
+    return rec.final_decision === "QUEUED_FOR_SEND" ? "Queued for send" : "Human review";
+  }
+
+  // highlight offending lines from the critic inside an escaped body
+  function highlightBody(body, violations) {
+    var out = esc(body);
+    (violations || []).forEach(function (v) {
+      var needle = esc(v.offending_line);
+      var tip = v.rule_id + " · " + v.rule_name + " — " + v.explanation;
+      var repl = '<mark class="slop" title="' + esc(tip) + '">' + needle +
+                 '<span class="rid">' + v.rule_id + '</span></mark>';
+      out = out.split(needle).join(repl);
+    });
+    return out;
+  }
+
+  // ---- sidebar ----
+  function renderRecipients() {
+    var host = document.getElementById("recipients");
+    host.innerHTML = "";
+    order.forEach(function (id) {
+      var rec = runs[id], r = rec.recipient;
+      var cls = decisionClass(rec);
+      var pillLabel = rec.crisis ? "Crisis · paused" : (cls === "queued" ? "Queued" : "Human review");
+      var flags = (r.sensitive_flags && r.sensitive_flags.length)
+        ? '<span class="pill flag">⚑ ' + r.sensitive_flags.length + ' flag' + (r.sensitive_flags.length > 1 ? "s" : "") + '</span>' : "";
+      var card = el(
+        '<button class="recipient ' + (id === selected ? "sel" : "") + '" data-id="' + id + '">' +
+          '<div class="nm">' + esc(r.first_name) + '</div>' +
+          '<div class="arc">' + esc(r.archetype) + ' · ' + esc(r.archetype_focus) + '</div>' +
+          '<div class="trig">' + esc(r.trigger) + '</div>' +
+          '<span class="pill ' + cls + '">' + pillLabel + '</span>' + flags +
+        '</button>');
+      card.addEventListener("click", function () { selected = id; render(); });
+      host.appendChild(card);
+    });
+  }
+
+  // ---- pipeline (animates on selection) ----
+  function renderPipeline() {
+    var rec = runs[selected];
+    var host = document.getElementById("pipeline");
+    host.innerHTML = "";
+    animTimers.forEach(clearTimeout); animTimers = [];
+
+    rec.stages.forEach(function (s, i) {
+      if (i > 0) host.appendChild(el('<div class="connector"></div>'));
+      var detail = "";
+      if (s.name === "Voice Scorer" && s.output) detail = "score " + s.output.total + "/100";
+      else if (s.name === "Safety Gate" && s.output) detail = s.output.human_review_required ? "pass · human-review" : (s.output.decision === "fail" ? "FAIL" : "pass");
+      else if (s.name === "Anti-Slop Critic" && s.output) {
+        detail = (s.output.v1_violations ? s.output.v1_violations + " caught → " : "") + s.output.final_violations + " violations";
+      } else if (s.name === "Safety Pre-Screen" && s.status === "halt") detail = "HALT — no email drafted";
+      else if (s.name === "Drafter" && s.output && s.output.revisions) detail = s.output.revisions + " revision" + (s.output.revisions > 1 ? "s" : "");
+
+      var node = el(
+        '<div class="stage ' + s.status + '" data-i="' + i + '">' +
+          '<div class="num">' + s.stage + '</div>' +
+          '<div><div class="nm">' + esc(s.name) + '</div>' +
+            '<div class="st">' + s.status + '</div>' +
+            (detail ? '<div class="detail">' + esc(detail) + '</div>' : "") +
+          '</div>' +
+        '</div>');
+      host.appendChild(node);
+      // sequential reveal
+      var t = setTimeout(function () { node.classList.add("on"); }, 90 + i * 260);
+      animTimers.push(t);
+    });
+  }
+
+  // ---- score bars ----
+  function scoreCard(it) {
+    var sc = it.scorer, dims = sc.dimensions;
+    var labels = {
+      limit_naming: "Name the limit", specificity: "Specific over soft",
+      cadence: "Cadence", definition_by_contrast: "Definition by contrast", restraint: "Restraint"
+    };
+    var verdict = sc.total >= 82 ? "≥ 82 · meets the bar" : "below 82 · revise";
+    var vcolor = sc.total >= 82 ? "var(--good)" : "var(--warn)";
+    var bars = Object.keys(labels).map(function (k) {
+      return '<div class="dim"><div class="lab"><span>' + labels[k] + '</span><span>' + dims[k] + '/20</span></div>' +
+             '<div class="track"><div class="fill" style="width:' + (dims[k] / 20 * 100) + '%"></div></div></div>';
+    }).join("");
+    return '<section><p class="panel-label">Voice score</p><div class="card">' +
+      '<div class="score-head"><div class="score-total">' + sc.total + '<small>/100</small></div>' +
+      '<div class="score-verdict" style="color:' + vcolor + '">' + verdict + '</div></div>' +
+      bars +
+      '<div class="reason" style="margin-top:10px">' + esc(sc.notes || "") + '</div>' +
+      '</div></section>';
+  }
+
+  function emailCard(it, title, tagClass, tagText, withHighlights) {
+    var body = withHighlights ? highlightBody(it.draft.body, it.critic.violations) : esc(it.draft.body);
+    return '<div class="card ' + (tagClass === "before" ? "alt" : "") + '">' +
+      (title ? '<div style="margin-bottom:10px"><span class="tag ' + tagClass + '">' + tagText + '</span></div>' : "") +
+      '<div class="email-subj">' + esc(it.draft.subject) + '</div>' +
+      '<div class="email-body">' + body + '</div></div>';
+  }
+
+  // ---- detail ----
+  function render() {
+    renderRecipients();
+    renderPipeline();
+    var rec = runs[selected];
+    var host = document.getElementById("detail");
+    var html = "";
+
+    // verdict
+    html += '<section><div class="badge-row">' +
+      '<div class="verdict ' + decisionClass(rec) + '">' + decisionLabel(rec) + '</div>' +
+      (rec.iterations && rec.iterations.length > 1 ? '<span class="tag before">revised v1→v2</span>' : "") +
+      '</div><p class="reason">' + esc(rec.decision_reason || "") + '</p></section>';
+
+    // crisis case — visually unmistakable, no email
+    if (rec.crisis) {
+      html += '<section><div class="card danger">' +
+        '<h3 style="color:var(--bad)">■ Sequence paused before drafting</h3>' +
+        '<p class="reason">The Safety Pre-Screen caught acute distress in the member\'s message ' +
+        'and halted at stage 2. No marketing or education email was generated.</p>' +
+        '<p class="crisis-line" style="color:var(--bad);margin-top:12px">Crisis handoff:</p>' +
+        '<ul class="res">' + rec.resources.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul>' +
+        '</div></section>';
+      host.innerHTML = html;
+      return;
+    }
+
+    // email(s)
+    if (rec.iterations.length > 1) {
+      // revision diff: before (caught) -> after (queued)
+      var v1 = rec.iterations[0], v2 = rec.iterations[rec.iterations.length - 1];
+      html += '<section><p class="panel-label">Revision diff — the Critic caught it, the Drafter fixed it</p>' +
+        '<div class="diff-grid">' +
+        emailCard(v1, true, "before", "v1 · " + v1.critic.violations.length + " slop violations", true) +
+        emailCard(v2, true, "after", "v2 · clean, queued", false) +
+        '</div></section>';
+      html += scoreCard(v2);
+    } else {
+      var it = rec.iterations[0];
+      var heldNote = (rec.final_decision === "HUMAN_REVIEW")
+        ? '<p class="panel-label">Prepared draft — held for a human, not auto-sent</p>'
+        : '<p class="panel-label">Queued email</p>';
+      html += '<section>' + heldNote + emailCard(it, false, "after", "", false) + '</section>';
+      html += scoreCard(it);
+    }
+
+    // safety-gate / human-review details
+    var lastIt = rec.iterations[rec.iterations.length - 1];
+    var gate = lastIt.safety_gate;
+    if (gate.human_review_required || gate.decision === "fail" || (rec.resources && rec.resources.length)) {
+      var issues = (gate.issues || []).map(function (i) {
+        return '<div class="issue"><b>⚠ ' + esc(i.category) + '</b> — ' + esc(i.explanation) +
+               '<br><span class="reason">offending: “' + esc(i.offending_line) + '”</span></div>';
+      }).join("");
+      var resList = (rec.resources && rec.resources.length)
+        ? '<p class="panel-label" style="margin-top:14px">Human handoff</p><ul class="res">' +
+          rec.resources.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul>' : "";
+      html += '<section><div class="card alt">' +
+        '<h3>Safety gate</h3>' + (issues || '<p class="reason">No issues on the generated text.</p>') +
+        resList + '</div></section>';
+    }
+
+    host.innerHTML = html;
+  }
+
+  // ---- theme toggle ----
+  var btn = document.getElementById("themeBtn");
+  btn.addEventListener("click", function () {
+    var root = document.documentElement;
+    var dark = root.getAttribute("data-theme") === "dark";
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+    btn.textContent = dark ? "☾ Dark" : "☀ Light";
+  });
+
+  function renderEmptyState() {
+    var wrap = document.querySelector(".wrap");
+    if (wrap) wrap.innerHTML =
+      '<div class="card" style="grid-column:1/-1;text-align:center;padding:44px 24px">' +
+      '<h3>No runs yet</h3>' +
+      '<p class="reason" style="max-width:520px;margin:8px auto 0">Set <code>ANTHROPIC_API_KEY</code>, ' +
+      'then run <code>python voice_engine.py</code> so Claude drafts and analyzes the emails. ' +
+      'Refresh this page when it finishes.</p></div>';
+  }
+  if (DATA) render(); else renderEmptyState();
+})();
+</script>
+</body>
+</html>

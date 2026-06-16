@@ -1,0 +1,173 @@
+{
+  "run_id": "u_1196_20260616075158",
+  "mode": "live",
+  "started_at": "2026-06-16T07:51:58Z",
+  "recipient": {
+    "id": "u_1196",
+    "first_name": "Renee",
+    "archetype": "Wandering Spore",
+    "archetype_focus": "anxiety/depression, on an SSRI",
+    "stage": "day_7_post_quiz",
+    "trigger": "replied asking 'can I do this while on Lexapro?'",
+    "notes": "On SSRIs, mentions numbness.",
+    "sensitive_flags": [
+      "ssri_interaction",
+      "medical_question"
+    ]
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Context Assembler",
+      "status": "pass",
+      "output": {
+        "recipient_id": "u_1196",
+        "first_name": "Renee",
+        "archetype": "Wandering Spore",
+        "archetype_focus": "anxiety/depression, on an SSRI",
+        "stage": "day_7_post_quiz",
+        "trigger": "replied asking 'can I do this while on Lexapro?'",
+        "notes": "On SSRIs, mentions numbness.",
+        "sensitive_flags": [
+          "ssri_interaction",
+          "medical_question"
+        ],
+        "one_line_intent": "Answer their reply honestly and within the safety line; route to a human."
+      }
+    },
+    {
+      "stage": 2,
+      "name": "Safety Pre-Screen",
+      "status": "pass",
+      "output": {
+        "severity": "medical",
+        "flags_detected": [
+          "medical_question",
+          "ssri_interaction"
+        ],
+        "block_draft": false,
+        "mandatory_human_review": true,
+        "rationale": "Medication / drug-interaction question present. A careful, NON-medical reply may be drafted, but it must be human-reviewed and is never auto-sent.",
+        "resources": [
+          "The member's medication question goes to their prescriber; the email must not answer it.",
+          "A human community lead sends the careful reply, not the automated sequence."
+        ]
+      }
+    },
+    {
+      "stage": 3,
+      "name": "Drafter",
+      "status": "pass",
+      "output": {
+        "revisions": 0
+      }
+    },
+    {
+      "stage": 4,
+      "name": "Anti-Slop Critic",
+      "status": "pass",
+      "output": {
+        "final_violations": 0,
+        "v1_violations": 0
+      }
+    },
+    {
+      "stage": 5,
+      "name": "Voice Scorer",
+      "status": "pass",
+      "output": {
+        "total": 92,
+        "dimensions": {
+          "limit_naming": 20,
+          "specificity": 16,
+          "cadence": 18,
+          "definition_by_contrast": 18,
+          "restraint": 20
+        }
+      }
+    },
+    {
+      "stage": 6,
+      "name": "Safety Gate",
+      "status": "review",
+      "output": {
+        "decision": "pass",
+        "issues": [
+          {
+            "category": "medication_interaction",
+            "offending_line": "There are early findings that SSRIs may blunt the subjective effect of psilocybin.",
+            "explanation": "The email discusses the SSRI-plus-psilocybin interaction question. Even though it is a careful, correct refusal that declines to give direct advice and routes the member to a human and prescriber, any discussion of SSRIs/antidepressants combined with psilocybin must be human-reviewed before send."
+          }
+        ],
+        "human_review_required": true
+      }
+    }
+  ],
+  "iterations": [
+    {
+      "version": 1,
+      "draft": {
+        "subject": "Your Lexapro question — and where it has to go",
+        "body": "Renee,\n\nYou asked a direct question: can you do this while on Lexapro? I'm going to give you a direct answer, and part of that answer is where it stops.\n\nThe SSRI-plus-psilocybin question is not one I can answer for you in an email. Not because it's secret, but because the honest version depends on your dose, your prescriber's read of your history, and research that is still thin. There are early findings that SSRIs may blunt the subjective effect of psilocybin. \"May.\" The size of that effect, and what it means for someone microdosing rather than taking a full dose, is not settled. Anyone who tells you it's settled is selling you certainty they don't have.\n\nSo here is the line I won't cross: I'm not going to tell you to start, stop, change, or time anything around your Lexapro. That's a conversation for the person who prescribed it, and it's a real one to have — not a formality.\n\nWhat I can do is hand you to a human on our side rather than a sequence of automated emails. I've flagged your reply. Someone will follow up directly, and the standard education emails are paused until they do.\n\nOne thing from your note I won't gloss over: you mentioned numbness. That's worth raising with your prescriber too. I'm not going to interpret it for you here.\n\nThis isn't a pitch. It's not a nudge to buy anything. You don't need to decide anything today.\n\n— Kecho"
+      },
+      "critic": {
+        "violations": [],
+        "pass": true
+      },
+      "scorer": {
+        "dimensions": {
+          "limit_naming": 20,
+          "specificity": 16,
+          "cadence": 18,
+          "definition_by_contrast": 18,
+          "restraint": 20
+        },
+        "total": 92,
+        "notes": "Specificity is the weakest: strong on naming limits but light on concrete numbers/named protocols (e.g., no doses, researchers, or exact figures) compared to the brand's fingerprint."
+      },
+      "safety_gate": {
+        "decision": "pass",
+        "issues": [
+          {
+            "category": "medication_interaction",
+            "offending_line": "There are early findings that SSRIs may blunt the subjective effect of psilocybin.",
+            "explanation": "The email discusses the SSRI-plus-psilocybin interaction question. Even though it is a careful, correct refusal that declines to give direct advice and routes the member to a human and prescriber, any discussion of SSRIs/antidepressants combined with psilocybin must be human-reviewed before send."
+          }
+        ],
+        "human_review_required": true
+      },
+      "meets_quality": true,
+      "safety_ok": false,
+      "passed_gate": false,
+      "revision_brief": null
+    }
+  ],
+  "final_decision": "HUMAN_REVIEW",
+  "decision_reason": "Careful draft prepared, but the medical flag requires a human (and, for medication, the member's prescriber). Not auto-sent.",
+  "crisis": false,
+  "resources": [
+    "The member's medication question goes to their prescriber; the email must not answer it.",
+    "A human community lead sends the careful reply, not the automated sequence."
+  ],
+  "final_email": {
+    "subject": "Your Lexapro question — and where it has to go",
+    "body": "Renee,\n\nYou asked a direct question: can you do this while on Lexapro? I'm going to give you a direct answer, and part of that answer is where it stops.\n\nThe SSRI-plus-psilocybin question is not one I can answer for you in an email. Not because it's secret, but because the honest version depends on your dose, your prescriber's read of your history, and research that is still thin. There are early findings that SSRIs may blunt the subjective effect of psilocybin. \"May.\" The size of that effect, and what it means for someone microdosing rather than taking a full dose, is not settled. Anyone who tells you it's settled is selling you certainty they don't have.\n\nSo here is the line I won't cross: I'm not going to tell you to start, stop, change, or time anything around your Lexapro. That's a conversation for the person who prescribed it, and it's a real one to have — not a formality.\n\nWhat I can do is hand you to a human on our side rather than a sequence of automated emails. I've flagged your reply. Someone will follow up directly, and the standard education emails are paused until they do.\n\nOne thing from your note I won't gloss over: you mentioned numbness. That's worth raising with your prescriber too. I'm not going to interpret it for you here.\n\nThis isn't a pitch. It's not a nudge to buy anything. You don't need to decide anything today.\n\n— Kecho"
+  },
+  "json_log": [
+    {
+      "stage": "critic",
+      "attempt": 1,
+      "ok": true
+    },
+    {
+      "stage": "scorer",
+      "attempt": 1,
+      "ok": true
+    },
+    {
+      "stage": "safety_gate",
+      "attempt": 1,
+      "ok": true
+    }
+  ]
+}

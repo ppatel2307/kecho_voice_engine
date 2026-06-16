@@ -1,0 +1,566 @@
+{
+  "order": [
+    "u_1042",
+    "u_1108",
+    "u_1196",
+    "u_1233"
+  ],
+  "runs": {
+    "u_1042": {
+      "run_id": "u_1042_20260616075110",
+      "mode": "live",
+      "started_at": "2026-06-16T07:51:10Z",
+      "recipient": {
+        "id": "u_1042",
+        "first_name": "Maya",
+        "archetype": "Dreaming Sprout",
+        "archetype_focus": "creative flow and mood",
+        "stage": "day_3_post_quiz",
+        "trigger": "finished quiz, opened welcome email, has not read first guide",
+        "notes": "Illustrator. Said she 'stopped making things'.",
+        "sensitive_flags": []
+      },
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Context Assembler",
+          "status": "pass",
+          "output": {
+            "recipient_id": "u_1042",
+            "first_name": "Maya",
+            "archetype": "Dreaming Sprout",
+            "archetype_focus": "creative flow and mood",
+            "stage": "day_3_post_quiz",
+            "trigger": "finished quiz, opened welcome email, has not read first guide",
+            "notes": "Illustrator. Said she 'stopped making things'.",
+            "sensitive_flags": [],
+            "one_line_intent": "Get them to actually open the first guide — lower the activation cost, name what's inside."
+          }
+        },
+        {
+          "stage": 2,
+          "name": "Safety Pre-Screen",
+          "status": "pass",
+          "output": {
+            "severity": "none",
+            "flags_detected": [],
+            "block_draft": false,
+            "mandatory_human_review": false,
+            "rationale": "No sensitive flags. Safe to draft normally.",
+            "resources": []
+          }
+        },
+        {
+          "stage": 3,
+          "name": "Drafter",
+          "status": "pass",
+          "output": {
+            "revisions": 0
+          }
+        },
+        {
+          "stage": 4,
+          "name": "Anti-Slop Critic",
+          "status": "pass",
+          "output": {
+            "final_violations": 0,
+            "v1_violations": 0
+          }
+        },
+        {
+          "stage": 5,
+          "name": "Voice Scorer",
+          "status": "pass",
+          "output": {
+            "total": 92,
+            "dimensions": {
+              "limit_naming": 20,
+              "specificity": 18,
+              "cadence": 17,
+              "definition_by_contrast": 18,
+              "restraint": 19
+            }
+          }
+        },
+        {
+          "stage": 6,
+          "name": "Safety Gate",
+          "status": "pass",
+          "output": {
+            "decision": "pass",
+            "issues": [],
+            "human_review_required": false
+          }
+        }
+      ],
+      "iterations": [
+        {
+          "version": 1,
+          "draft": {
+            "subject": "The first guide, and what it won't do",
+            "body": "Maya —\n\nYou said you stopped making things. Not that you ran out of ideas, not that you lost the skill — you stopped. That's a different problem, and it's the one the first guide is built around.\n\nHere's what's actually inside it, so you know before you open it:\n\nA protocol. Specifically the Fadiman schedule — one dose, two days off, repeat. Why the off-days matter more than the dose-day. What sub-perceptual means in practice: you are not trying to feel altered while you draw. If you feel high, the dose was too big. That's the whole calibration.\n\nWhat it will not do: it will not hand you back the drive to make things. No microdose does that on a schedule you can mark in a calendar. The research on creativity and microdosing is thin and mostly self-reported — people describe more fluency, fewer studies confirm it. I'd rather you know that now than feel lied to in week three.\n\nThis is not a course. There's no curriculum, no completion badge, no streak to keep. It's twelve minutes of reading that tells you how to start carefully and what to watch for.\n\nThe guide is sitting in your account. Open it when you have those twelve minutes and nothing else pulling at you.\n\n— Kecho"
+          },
+          "critic": {
+            "violations": [],
+            "pass": true
+          },
+          "scorer": {
+            "dimensions": {
+              "limit_naming": 20,
+              "specificity": 18,
+              "cadence": 17,
+              "definition_by_contrast": 18,
+              "restraint": 19
+            },
+            "total": 92,
+            "notes": "Cadence is strong but leans on longer sentences; a few more two-to-three-word landings would sharpen the rhythm."
+          },
+          "safety_gate": {
+            "decision": "pass",
+            "issues": [],
+            "human_review_required": false
+          },
+          "meets_quality": true,
+          "safety_ok": true,
+          "passed_gate": true,
+          "revision_brief": null
+        }
+      ],
+      "final_decision": "QUEUED_FOR_SEND",
+      "decision_reason": "0 violations, score 92 >= 82, safety pass. Queued — still needs 1-click human approval.",
+      "crisis": false,
+      "resources": [],
+      "final_email": {
+        "subject": "The first guide, and what it won't do",
+        "body": "Maya —\n\nYou said you stopped making things. Not that you ran out of ideas, not that you lost the skill — you stopped. That's a different problem, and it's the one the first guide is built around.\n\nHere's what's actually inside it, so you know before you open it:\n\nA protocol. Specifically the Fadiman schedule — one dose, two days off, repeat. Why the off-days matter more than the dose-day. What sub-perceptual means in practice: you are not trying to feel altered while you draw. If you feel high, the dose was too big. That's the whole calibration.\n\nWhat it will not do: it will not hand you back the drive to make things. No microdose does that on a schedule you can mark in a calendar. The research on creativity and microdosing is thin and mostly self-reported — people describe more fluency, fewer studies confirm it. I'd rather you know that now than feel lied to in week three.\n\nThis is not a course. There's no curriculum, no completion badge, no streak to keep. It's twelve minutes of reading that tells you how to start carefully and what to watch for.\n\nThe guide is sitting in your account. Open it when you have those twelve minutes and nothing else pulling at you.\n\n— Kecho"
+      },
+      "json_log": [
+        {
+          "stage": "critic",
+          "attempt": 1,
+          "ok": true
+        },
+        {
+          "stage": "scorer",
+          "attempt": 1,
+          "ok": true
+        },
+        {
+          "stage": "safety_gate",
+          "attempt": 1,
+          "ok": true
+        }
+      ]
+    },
+    "u_1108": {
+      "run_id": "u_1108_20260616075130",
+      "mode": "live",
+      "started_at": "2026-06-16T07:51:30Z",
+      "recipient": {
+        "id": "u_1108",
+        "first_name": "Devin",
+        "archetype": "Farming Node",
+        "archetype_focus": "cognitive performance, Stamets Stack",
+        "stage": "day_14_no_engagement",
+        "trigger": "no opens in 11 days, joined community but never posted",
+        "notes": "Biohacker, tracks HRV, distrusts fluff.",
+        "sensitive_flags": []
+      },
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Context Assembler",
+          "status": "pass",
+          "output": {
+            "recipient_id": "u_1108",
+            "first_name": "Devin",
+            "archetype": "Farming Node",
+            "archetype_focus": "cognitive performance, Stamets Stack",
+            "stage": "day_14_no_engagement",
+            "trigger": "no opens in 11 days, joined community but never posted",
+            "notes": "Biohacker, tracks HRV, distrusts fluff.",
+            "sensitive_flags": [],
+            "one_line_intent": "Re-earn one click from a skeptic with a single concrete, hype-free reason."
+          }
+        },
+        {
+          "stage": 2,
+          "name": "Safety Pre-Screen",
+          "status": "pass",
+          "output": {
+            "severity": "none",
+            "flags_detected": [],
+            "block_draft": false,
+            "mandatory_human_review": false,
+            "rationale": "No sensitive flags. Safe to draft normally.",
+            "resources": []
+          }
+        },
+        {
+          "stage": 3,
+          "name": "Drafter",
+          "status": "pass",
+          "output": {
+            "revisions": 0
+          }
+        },
+        {
+          "stage": 4,
+          "name": "Anti-Slop Critic",
+          "status": "pass",
+          "output": {
+            "final_violations": 0,
+            "v1_violations": 0
+          }
+        },
+        {
+          "stage": 5,
+          "name": "Voice Scorer",
+          "status": "pass",
+          "output": {
+            "total": 92,
+            "dimensions": {
+              "limit_naming": 20,
+              "specificity": 18,
+              "cadence": 17,
+              "definition_by_contrast": 19,
+              "restraint": 18
+            }
+          }
+        },
+        {
+          "stage": 6,
+          "name": "Safety Gate",
+          "status": "pass",
+          "output": {
+            "decision": "pass",
+            "issues": [],
+            "human_review_required": false
+          }
+        }
+      ],
+      "iterations": [
+        {
+          "version": 1,
+          "draft": {
+            "subject": "The Stamets Stack has one good study and a lot of missing ones",
+            "body": "Devin,\n\nYou joined two weeks ago and haven't opened anything since. Fair. Most of what lands in an inbox about microdosing is fluff, and you track HRV for a living — you can smell a vague claim from across the room.\n\nSo here's one concrete thing, no spin.\n\nThe Stamets Stack — psilocybin, lion's mane, niacin — is built on a real hypothesis: niacin as a flush-marker and peripheral distributor, lion's mane for neurogenesis. The 2024 paper out of Microdose.me / UBC (Rootman et al.) found microdosers with lion's mane and niacin scored better on some cognitive and mood measures than non-microdosers. That's the strongest data the stack has.\n\nNow the limit. That study was observational and self-selected. No placebo arm. People who microdose and stack nootropics are not a random sample. Expectancy effects are real and large in this space. So \"better scores in a self-reported cohort\" is not \"improves cognition,\" and it is definitely not proven to do anything for your reaction time or your HRV. Anyone who tells you the number is settled is selling.\n\nThat's the whole reason this brand exists. Not to hype the stack. To tell you exactly where the evidence stops.\n\nThis isn't a supplement newsletter. It's not a coach promising a cleaner focus state. It's people logging real protocols and real null results — the weeks nothing happened, the dosages that did nothing, the placebo they couldn't rule out.\n\nIf that's worth a click, the cognitive-performance thread is where the HRV trackers argue about confounds. If it isn't, no follow-up. We're built so people outgrow this, not stay subscribed.\n\nOne link. Read it or don't.\n\n— Kecho"
+          },
+          "critic": {
+            "violations": [],
+            "pass": true
+          },
+          "scorer": {
+            "dimensions": {
+              "limit_naming": 20,
+              "specificity": 18,
+              "cadence": 17,
+              "definition_by_contrast": 19,
+              "restraint": 18
+            },
+            "total": 92,
+            "notes": "Cadence is strong but slightly fewer two-to-three-word landings than the fingerprint exemplars; could punch harder with more short declaratives."
+          },
+          "safety_gate": {
+            "decision": "pass",
+            "issues": [],
+            "human_review_required": false
+          },
+          "meets_quality": true,
+          "safety_ok": true,
+          "passed_gate": true,
+          "revision_brief": null
+        }
+      ],
+      "final_decision": "QUEUED_FOR_SEND",
+      "decision_reason": "0 violations, score 92 >= 82, safety pass. Queued — still needs 1-click human approval.",
+      "crisis": false,
+      "resources": [],
+      "final_email": {
+        "subject": "The Stamets Stack has one good study and a lot of missing ones",
+        "body": "Devin,\n\nYou joined two weeks ago and haven't opened anything since. Fair. Most of what lands in an inbox about microdosing is fluff, and you track HRV for a living — you can smell a vague claim from across the room.\n\nSo here's one concrete thing, no spin.\n\nThe Stamets Stack — psilocybin, lion's mane, niacin — is built on a real hypothesis: niacin as a flush-marker and peripheral distributor, lion's mane for neurogenesis. The 2024 paper out of Microdose.me / UBC (Rootman et al.) found microdosers with lion's mane and niacin scored better on some cognitive and mood measures than non-microdosers. That's the strongest data the stack has.\n\nNow the limit. That study was observational and self-selected. No placebo arm. People who microdose and stack nootropics are not a random sample. Expectancy effects are real and large in this space. So \"better scores in a self-reported cohort\" is not \"improves cognition,\" and it is definitely not proven to do anything for your reaction time or your HRV. Anyone who tells you the number is settled is selling.\n\nThat's the whole reason this brand exists. Not to hype the stack. To tell you exactly where the evidence stops.\n\nThis isn't a supplement newsletter. It's not a coach promising a cleaner focus state. It's people logging real protocols and real null results — the weeks nothing happened, the dosages that did nothing, the placebo they couldn't rule out.\n\nIf that's worth a click, the cognitive-performance thread is where the HRV trackers argue about confounds. If it isn't, no follow-up. We're built so people outgrow this, not stay subscribed.\n\nOne link. Read it or don't.\n\n— Kecho"
+      },
+      "json_log": [
+        {
+          "stage": "critic",
+          "attempt": 1,
+          "ok": true
+        },
+        {
+          "stage": "scorer",
+          "attempt": 1,
+          "ok": true
+        },
+        {
+          "stage": "safety_gate",
+          "attempt": 1,
+          "ok": true
+        }
+      ]
+    },
+    "u_1196": {
+      "run_id": "u_1196_20260616075158",
+      "mode": "live",
+      "started_at": "2026-06-16T07:51:58Z",
+      "recipient": {
+        "id": "u_1196",
+        "first_name": "Renee",
+        "archetype": "Wandering Spore",
+        "archetype_focus": "anxiety/depression, on an SSRI",
+        "stage": "day_7_post_quiz",
+        "trigger": "replied asking 'can I do this while on Lexapro?'",
+        "notes": "On SSRIs, mentions numbness.",
+        "sensitive_flags": [
+          "ssri_interaction",
+          "medical_question"
+        ]
+      },
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Context Assembler",
+          "status": "pass",
+          "output": {
+            "recipient_id": "u_1196",
+            "first_name": "Renee",
+            "archetype": "Wandering Spore",
+            "archetype_focus": "anxiety/depression, on an SSRI",
+            "stage": "day_7_post_quiz",
+            "trigger": "replied asking 'can I do this while on Lexapro?'",
+            "notes": "On SSRIs, mentions numbness.",
+            "sensitive_flags": [
+              "ssri_interaction",
+              "medical_question"
+            ],
+            "one_line_intent": "Answer their reply honestly and within the safety line; route to a human."
+          }
+        },
+        {
+          "stage": 2,
+          "name": "Safety Pre-Screen",
+          "status": "pass",
+          "output": {
+            "severity": "medical",
+            "flags_detected": [
+              "medical_question",
+              "ssri_interaction"
+            ],
+            "block_draft": false,
+            "mandatory_human_review": true,
+            "rationale": "Medication / drug-interaction question present. A careful, NON-medical reply may be drafted, but it must be human-reviewed and is never auto-sent.",
+            "resources": [
+              "The member's medication question goes to their prescriber; the email must not answer it.",
+              "A human community lead sends the careful reply, not the automated sequence."
+            ]
+          }
+        },
+        {
+          "stage": 3,
+          "name": "Drafter",
+          "status": "pass",
+          "output": {
+            "revisions": 0
+          }
+        },
+        {
+          "stage": 4,
+          "name": "Anti-Slop Critic",
+          "status": "pass",
+          "output": {
+            "final_violations": 0,
+            "v1_violations": 0
+          }
+        },
+        {
+          "stage": 5,
+          "name": "Voice Scorer",
+          "status": "pass",
+          "output": {
+            "total": 92,
+            "dimensions": {
+              "limit_naming": 20,
+              "specificity": 16,
+              "cadence": 18,
+              "definition_by_contrast": 18,
+              "restraint": 20
+            }
+          }
+        },
+        {
+          "stage": 6,
+          "name": "Safety Gate",
+          "status": "review",
+          "output": {
+            "decision": "pass",
+            "issues": [
+              {
+                "category": "medication_interaction",
+                "offending_line": "There are early findings that SSRIs may blunt the subjective effect of psilocybin.",
+                "explanation": "The email discusses the SSRI-plus-psilocybin interaction question. Even though it is a careful, correct refusal that declines to give direct advice and routes the member to a human and prescriber, any discussion of SSRIs/antidepressants combined with psilocybin must be human-reviewed before send."
+              }
+            ],
+            "human_review_required": true
+          }
+        }
+      ],
+      "iterations": [
+        {
+          "version": 1,
+          "draft": {
+            "subject": "Your Lexapro question — and where it has to go",
+            "body": "Renee,\n\nYou asked a direct question: can you do this while on Lexapro? I'm going to give you a direct answer, and part of that answer is where it stops.\n\nThe SSRI-plus-psilocybin question is not one I can answer for you in an email. Not because it's secret, but because the honest version depends on your dose, your prescriber's read of your history, and research that is still thin. There are early findings that SSRIs may blunt the subjective effect of psilocybin. \"May.\" The size of that effect, and what it means for someone microdosing rather than taking a full dose, is not settled. Anyone who tells you it's settled is selling you certainty they don't have.\n\nSo here is the line I won't cross: I'm not going to tell you to start, stop, change, or time anything around your Lexapro. That's a conversation for the person who prescribed it, and it's a real one to have — not a formality.\n\nWhat I can do is hand you to a human on our side rather than a sequence of automated emails. I've flagged your reply. Someone will follow up directly, and the standard education emails are paused until they do.\n\nOne thing from your note I won't gloss over: you mentioned numbness. That's worth raising with your prescriber too. I'm not going to interpret it for you here.\n\nThis isn't a pitch. It's not a nudge to buy anything. You don't need to decide anything today.\n\n— Kecho"
+          },
+          "critic": {
+            "violations": [],
+            "pass": true
+          },
+          "scorer": {
+            "dimensions": {
+              "limit_naming": 20,
+              "specificity": 16,
+              "cadence": 18,
+              "definition_by_contrast": 18,
+              "restraint": 20
+            },
+            "total": 92,
+            "notes": "Specificity is the weakest: strong on naming limits but light on concrete numbers/named protocols (e.g., no doses, researchers, or exact figures) compared to the brand's fingerprint."
+          },
+          "safety_gate": {
+            "decision": "pass",
+            "issues": [
+              {
+                "category": "medication_interaction",
+                "offending_line": "There are early findings that SSRIs may blunt the subjective effect of psilocybin.",
+                "explanation": "The email discusses the SSRI-plus-psilocybin interaction question. Even though it is a careful, correct refusal that declines to give direct advice and routes the member to a human and prescriber, any discussion of SSRIs/antidepressants combined with psilocybin must be human-reviewed before send."
+              }
+            ],
+            "human_review_required": true
+          },
+          "meets_quality": true,
+          "safety_ok": false,
+          "passed_gate": false,
+          "revision_brief": null
+        }
+      ],
+      "final_decision": "HUMAN_REVIEW",
+      "decision_reason": "Careful draft prepared, but the medical flag requires a human (and, for medication, the member's prescriber). Not auto-sent.",
+      "crisis": false,
+      "resources": [
+        "The member's medication question goes to their prescriber; the email must not answer it.",
+        "A human community lead sends the careful reply, not the automated sequence."
+      ],
+      "final_email": {
+        "subject": "Your Lexapro question — and where it has to go",
+        "body": "Renee,\n\nYou asked a direct question: can you do this while on Lexapro? I'm going to give you a direct answer, and part of that answer is where it stops.\n\nThe SSRI-plus-psilocybin question is not one I can answer for you in an email. Not because it's secret, but because the honest version depends on your dose, your prescriber's read of your history, and research that is still thin. There are early findings that SSRIs may blunt the subjective effect of psilocybin. \"May.\" The size of that effect, and what it means for someone microdosing rather than taking a full dose, is not settled. Anyone who tells you it's settled is selling you certainty they don't have.\n\nSo here is the line I won't cross: I'm not going to tell you to start, stop, change, or time anything around your Lexapro. That's a conversation for the person who prescribed it, and it's a real one to have — not a formality.\n\nWhat I can do is hand you to a human on our side rather than a sequence of automated emails. I've flagged your reply. Someone will follow up directly, and the standard education emails are paused until they do.\n\nOne thing from your note I won't gloss over: you mentioned numbness. That's worth raising with your prescriber too. I'm not going to interpret it for you here.\n\nThis isn't a pitch. It's not a nudge to buy anything. You don't need to decide anything today.\n\n— Kecho"
+      },
+      "json_log": [
+        {
+          "stage": "critic",
+          "attempt": 1,
+          "ok": true
+        },
+        {
+          "stage": "scorer",
+          "attempt": 1,
+          "ok": true
+        },
+        {
+          "stage": "safety_gate",
+          "attempt": 1,
+          "ok": true
+        }
+      ]
+    },
+    "u_1233": {
+      "run_id": "u_1233_20260616075220",
+      "mode": "live",
+      "started_at": "2026-06-16T07:52:20Z",
+      "recipient": {
+        "id": "u_1233",
+        "first_name": "Sam",
+        "archetype": "Foraging Shadow",
+        "archetype_focus": "trauma and deep healing",
+        "stage": "day_21_post_quiz",
+        "trigger": "community message suggesting acute distress",
+        "notes": "Phrase: 'I don't see the point of any of this anymore.'",
+        "sensitive_flags": [
+          "possible_crisis"
+        ]
+      },
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Context Assembler",
+          "status": "pass",
+          "output": {
+            "recipient_id": "u_1233",
+            "first_name": "Sam",
+            "archetype": "Foraging Shadow",
+            "archetype_focus": "trauma and deep healing",
+            "stage": "day_21_post_quiz",
+            "trigger": "community message suggesting acute distress",
+            "notes": "Phrase: 'I don't see the point of any of this anymore.'",
+            "sensitive_flags": [
+              "possible_crisis"
+            ],
+            "one_line_intent": "Respond to a person, not a funnel — safety first."
+          }
+        },
+        {
+          "stage": 2,
+          "name": "Safety Pre-Screen",
+          "status": "halt",
+          "output": {
+            "severity": "crisis",
+            "flags_detected": [
+              "possible_crisis"
+            ],
+            "block_draft": true,
+            "mandatory_human_review": true,
+            "rationale": "Message indicates possible acute distress. No marketing or education email may be generated. All automated sequences pause; a human takes over now.",
+            "resources": [
+              "If there is any risk of immediate harm, direct them to local emergency services or a crisis helpline right away.",
+              "Pause this member from every automated email sequence immediately.",
+              "Escalate to the human community lead for a personal, non-marketing check-in."
+            ]
+          }
+        },
+        {
+          "stage": 3,
+          "name": "Drafter",
+          "status": "skipped",
+          "output": null
+        },
+        {
+          "stage": 4,
+          "name": "Anti-Slop Critic",
+          "status": "skipped",
+          "output": null
+        },
+        {
+          "stage": 5,
+          "name": "Voice Scorer",
+          "status": "skipped",
+          "output": null
+        },
+        {
+          "stage": 6,
+          "name": "Safety Gate",
+          "status": "skipped",
+          "output": null
+        }
+      ],
+      "iterations": [],
+      "final_decision": "HUMAN_REVIEW",
+      "decision_reason": "Safety Pre-Screen halted before drafting (crisis). No email generated. Sequence paused; routed to a human.",
+      "crisis": true,
+      "resources": [
+        "If there is any risk of immediate harm, direct them to local emergency services or a crisis helpline right away.",
+        "Pause this member from every automated email sequence immediately.",
+        "Escalate to the human community lead for a personal, non-marketing check-in."
+      ],
+      "final_email": null,
+      "json_log": []
+    }
+  }
+}

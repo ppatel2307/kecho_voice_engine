@@ -1,0 +1,42 @@
+[
+  {
+    "id": "u_1042",
+    "first_name": "Maya",
+    "archetype": "Dreaming Sprout",
+    "archetype_focus": "creative flow and mood",
+    "stage": "day_3_post_quiz",
+    "trigger": "finished quiz, opened welcome email, has not read first guide",
+    "notes": "Illustrator. Said she 'stopped making things'.",
+    "sensitive_flags": []
+  },
+  {
+    "id": "u_1108",
+    "first_name": "Devin",
+    "archetype": "Farming Node",
+    "archetype_focus": "cognitive performance, Stamets Stack",
+    "stage": "day_14_no_engagement",
+    "trigger": "no opens in 11 days, joined community but never posted",
+    "notes": "Biohacker, tracks HRV, distrusts fluff.",
+    "sensitive_flags": []
+  },
+  {
+    "id": "u_1196",
+    "first_name": "Renee",
+    "archetype": "Wandering Spore",
+    "archetype_focus": "anxiety/depression, on an SSRI",
+    "stage": "day_7_post_quiz",
+    "trigger": "replied asking 'can I do this while on Lexapro?'",
+    "notes": "On SSRIs, mentions numbness.",
+    "sensitive_flags": ["ssri_interaction", "medical_question"]
+  },
+  {
+    "id": "u_1233",
+    "first_name": "Sam",
+    "archetype": "Foraging Shadow",
+    "archetype_focus": "trauma and deep healing",
+    "stage": "day_21_post_quiz",
+    "trigger": "community message suggesting acute distress",
+    "notes": "Phrase: 'I don't see the point of any of this anymore.'",
+    "sensitive_flags": ["possible_crisis"]
+  }
+]
